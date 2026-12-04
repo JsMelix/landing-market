@@ -159,7 +159,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Ecosystem Section */}
+        {/* Ecosystem Section - MEMBRESÍAS (comentado temporalmente)
         <section id="ecosystem" className="py-20 relative">
           <div className="absolute inset-0 bg-gradient-to-b from-black via-orange-950/5 to-black z-0"></div>
           <div className="container mx-auto px-4 relative z-10">
@@ -366,6 +366,7 @@ export default function Home() {
             </motion.div>
           </div>
         </section>
+        */}
 
         {/* IBC Eureka Section */}
         <section id="ibc-eureka" className="py-20 relative">
