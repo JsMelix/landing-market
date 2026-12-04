@@ -41,7 +41,6 @@ export default function Home() {
               transition={{ duration: 0.5 }}
               className="inline-block px-4 py-1 bg-gray-800/80 rounded-full text-sm font-medium mb-6"
             >
-              {/* Removing the "NEW" text */}
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -57,7 +56,6 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.3 }}
               className="text-3xl md:text-4xl font-medium mb-8"
             >
-              
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -118,22 +116,16 @@ export default function Home() {
               <p className="text-xl text-gray-300 max-w-3xl mx-auto">
                 Somos una plataforma que conecta emprendimientos, pequeños negocios y talento 40+, impulsando la inclusion financiera y la digitalización Sostenible.
                 <br /><br />
-                Visualizamos un mundo donde cada emprendimiento, pequeño negocio, Mype, sin importar su tamaño, 
+                Visualizamos un mundo donde cada emprendimiento, pequeño negocio, Mype, sin importar su tamaño,
                 pueda integrar las tecnologías emergentes para crecer, innovar, en un mercado global.
               </p>
             </motion.div>
 
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                {
-                  image: "/ods.png"
-                },
-                {
-                  image: "/ods1.jpg"
-                },
-                {
-                  image: "/img.png"
-                },
+                { image: "/ods.png" },
+                { image: "/ods1.jpg" },
+                { image: "/img.png" },
               ].map((feature, index) => (
                 <motion.div
                   key={index}
@@ -145,11 +137,7 @@ export default function Home() {
                 >
                   <div className="flex justify-center">
                     <div className="w-64 h-64 relative">
-                      <img 
-                        src={feature.image} 
-                        alt="ODS Icon" 
-                        className="w-full h-full object-contain"
-                      />
+                      <img src={feature.image} alt="ODS Icon" className="w-full h-full object-contain" />
                       <div className="absolute inset-0 bg-blue-500/10 rounded-lg blur-md -z-10"></div>
                     </div>
                   </div>
@@ -159,213 +147,86 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Ecosystem Section - MEMBRESÍAS (comentado temporalmente)
-        <section id="ecosystem" className="py-20 relative">
-          <div className="absolute inset-0 bg-gradient-to-b from-black via-orange-950/5 to-black z-0"></div>
-          <div className="container mx-auto px-4 relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">MembresIAs Disponibles</h2>
-              <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                Seleccione el plan que mejor se adapte a sus necesidades de desarrollo.
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              {/* Silver */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                whileHover={{ y: -5 }}
-                className="relative bg-black rounded-xl overflow-hidden border border-teal-400"
-              >
-                <div className="absolute inset-0 bg-[url('/rocket-bg.png')] bg-cover bg-center opacity-40"></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-black"></div>
-                <div className="bg-teal-600/80 backdrop-blur-sm p-4 text-center border-b border-teal-400 relative z-10">
-                  <h3 className="text-xl font-bold text-white">Silver</h3>
-                </div>
-                <div className="p-6 relative z-10">
-                  <div className="flex justify-center mb-4">
-                    <div className="w-24 h-32 relative">
-                      <img 
-                        src="/rocket.jpg" 
-                        alt="Rocket" 
-                        className="w-full h-full object-contain"
-                      />
-                      <div className="absolute inset-0 bg-teal-500/20 rounded-lg blur-md -z-10"></div>
-                    </div>
+        {/* Ecosystem Section - MEMBRESÍAS (desactivado temporalmente) */}
+        {false && (
+          <section id="ecosystem" className="py-20 relative">
+            <div className="absolute inset-0 bg-gradient-to-b from-black via-orange-950/5 to-black z-0"></div>
+            <div className="container mx-auto px-4 relative z-10">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-4">MembresIAs Disponibles</h2>
+                <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+                  Seleccione el plan que mejor se adapte a sus necesidades de desarrollo.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                {/* Silver */}
+                <div className="relative bg-black rounded-xl overflow-hidden border border-teal-400">
+                  <div className="bg-teal-600/80 p-4 text-center border-b border-teal-400">
+                    <h3 className="text-xl font-bold text-white">Silver</h3>
                   </div>
-                  <p className="text-sm mb-4 font-medium text-white">Para quienes están iniciando en el ecosistema digital y desean explorar oportunidades.</p>
-                  <div className="space-y-2 text-sm text-gray-200">
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-teal-400 rounded-full mr-2"></span>
-                      <span>Desarrollo básico</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-teal-400 rounded-full mr-2"></span>
-                      <span>Soporte inicial</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-teal-400 rounded-full mr-2"></span>
-                      <span>Personalización limitada</span>
+                  <div className="p-6">
+                    <p className="text-sm mb-4 font-medium text-white">Para quienes están iniciando en el ecosistema digital y desean explorar oportunidades.</p>
+                    <div className="space-y-2 text-sm text-gray-200">
+                      <div className="flex items-center"><span className="w-2 h-2 bg-teal-400 rounded-full mr-2"></span><span>Desarrollo básico</span></div>
+                      <div className="flex items-center"><span className="w-2 h-2 bg-teal-400 rounded-full mr-2"></span><span>Soporte inicial</span></div>
+                      <div className="flex items-center"><span className="w-2 h-2 bg-teal-400 rounded-full mr-2"></span><span>Personalización limitada</span></div>
                     </div>
                   </div>
                 </div>
-              </motion.div>
-
-              {/* Freeze */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                whileHover={{ y: -5 }}
-                className="relative bg-black rounded-xl overflow-hidden border border-cyan-400"
-              >
-                <div className="absolute inset-0 bg-[url('/rocket-bg.png')] bg-cover bg-center opacity-40"></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-black"></div>
-                <div className="bg-cyan-600/80 backdrop-blur-sm p-4 text-center border-b border-cyan-400 relative z-10">
-                  <h3 className="text-xl font-bold text-white">Freeze</h3>
-                </div>
-                <div className="p-6 relative z-10">
-                  <div className="flex justify-center mb-4">
-                    <div className="w-24 h-32 relative">
-                      <img 
-                        src="/rocket.jpg" 
-                        alt="Rocket" 
-                        className="w-full h-full object-contain"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-br from-teal-500/20 to-cyan-500/20 rounded-full blur-3xl"></div>
-                    </div>
+                {/* Freeze */}
+                <div className="relative bg-black rounded-xl overflow-hidden border border-cyan-400">
+                  <div className="bg-cyan-600/80 p-4 text-center border-b border-cyan-400">
+                    <h3 className="text-xl font-bold text-white">Freeze</h3>
                   </div>
-                  <p className="text-sm mb-4 font-medium text-white">Para negocios que buscan ampliar su presencia  digital, conectar con  la  y fortalecer estrategias digitales.</p>
-                  <div className="space-y-2 text-sm text-gray-200">
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-cyan-400 rounded-full mr-2"></span>
-                      <span>Desarrollo intermedio</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-cyan-400 rounded-full mr-2"></span>
-                      <span>Soporte extendido</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-cyan-400 rounded-full mr-2"></span>
-                      <span>Personalización avanzada</span>
+                  <div className="p-6">
+                    <p className="text-sm mb-4 font-medium text-white">Para negocios que buscan ampliar su presencia digital y fortalecer estrategias digitales.</p>
+                    <div className="space-y-2 text-sm text-gray-200">
+                      <div className="flex items-center"><span className="w-2 h-2 bg-cyan-400 rounded-full mr-2"></span><span>Desarrollo intermedio</span></div>
+                      <div className="flex items-center"><span className="w-2 h-2 bg-cyan-400 rounded-full mr-2"></span><span>Soporte extendido</span></div>
+                      <div className="flex items-center"><span className="w-2 h-2 bg-cyan-400 rounded-full mr-2"></span><span>Personalización avanzada</span></div>
                     </div>
                   </div>
                 </div>
-              </motion.div>
-
-              {/* Fire */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                whileHover={{ y: -5 }}
-                className="relative bg-black rounded-xl overflow-hidden border border-blue-400"
-              >
-                <div className="absolute inset-0 bg-[url('/rocket-bg.png')] bg-cover bg-center opacity-40"></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-black"></div>
-                <div className="bg-blue-600/80 backdrop-blur-sm p-4 text-center border-b border-blue-400 relative z-10">
-                  <h3 className="text-xl font-bold text-white">Fire</h3>
-                </div>
-                <div className="p-6 relative z-10">
-                  <div className="flex justify-center mb-4">
-                    <div className="w-24 h-32 relative">
-                      <img 
-                        src="/rocket.jpg" 
-                        alt="Rocket" 
-                        className="w-full h-full object-contain"
-                      />
-                      <div className="absolute inset-0 bg-blue-500/20 rounded-lg blur-md -z-10"></div>
-                    </div>
+                {/* Fire */}
+                <div className="relative bg-black rounded-xl overflow-hidden border border-blue-400">
+                  <div className="bg-blue-600/80 p-4 text-center border-b border-blue-400">
+                    <h3 className="text-xl font-bold text-white">Fire</h3>
                   </div>
-                  <p className="text-sm mb-4 font-medium text-white">Dirigido a emprendimientos mypes que quieren innovar con blockchain, herramientas avanzadas.</p>
-                  <div className="space-y-2 text-sm text-gray-200">
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-blue-400 rounded-full mr-2"></span>
-                      <span>Desarrollo avanzado</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-blue-400 rounded-full mr-2"></span>
-                      <span>Soporte premium</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-blue-400 rounded-full mr-2"></span>
-                      <span>Integración blockchain</span>
+                  <div className="p-6">
+                    <p className="text-sm mb-4 font-medium text-white">Dirigido a emprendimientos mypes que quieren innovar con blockchain y herramientas avanzadas.</p>
+                    <div className="space-y-2 text-sm text-gray-200">
+                      <div className="flex items-center"><span className="w-2 h-2 bg-blue-400 rounded-full mr-2"></span><span>Desarrollo avanzado</span></div>
+                      <div className="flex items-center"><span className="w-2 h-2 bg-blue-400 rounded-full mr-2"></span><span>Soporte premium</span></div>
+                      <div className="flex items-center"><span className="w-2 h-2 bg-blue-400 rounded-full mr-2"></span><span>Integración blockchain</span></div>
                     </div>
                   </div>
                 </div>
-              </motion.div>
-
-              {/* Crack */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                whileHover={{ y: -5 }}
-                className="relative bg-black rounded-xl overflow-hidden border border-indigo-400"
-              >
-                <div className="absolute inset-0 bg-[url('/rocket-bg.png')] bg-cover bg-center opacity-40"></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-black"></div>
-                <div className="bg-indigo-600/80 backdrop-blur-sm p-4 text-center border-b border-indigo-400 relative z-10">
-                  <h3 className="text-xl font-bold text-white">Crack</h3>
-                </div>
-                <div className="p-6 relative z-10">
-                  <div className="flex justify-center mb-4">
-                    <div className="w-24 h-32 relative">
-                      <img 
-                        src="/rocket.jpg" 
-                        alt="Rocket" 
-                        className="w-full h-full object-contain"
-                      />
-                      <div className="absolute inset-0 bg-indigo-500/20 rounded-lg blur-md -z-10"></div>
-                    </div>
+                {/* Crack */}
+                <div className="relative bg-black rounded-xl overflow-hidden border border-indigo-400">
+                  <div className="bg-indigo-600/80 p-4 text-center border-b border-indigo-400">
+                    <h3 className="text-xl font-bold text-white">Crack</h3>
                   </div>
-                  <p className="text-sm mb-4 font-medium text-white">La membresía más completa, diseñada para acelerar el crecimiento digital y maximizar la integración tecnológica.</p>
-                  <div className="space-y-2 text-sm text-gray-200">
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-indigo-400 rounded-full mr-2"></span>
-                      <span>Desarrollo completo</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-indigo-400 rounded-full mr-2"></span>
-                      <span>Soporte 24/7</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="w-2 h-2 bg-indigo-400 rounded-full mr-2"></span>
-                      <span>Integración total</span>
+                  <div className="p-6">
+                    <p className="text-sm mb-4 font-medium text-white">La membresía más completa, diseñada para acelerar el crecimiento digital.</p>
+                    <div className="space-y-2 text-sm text-gray-200">
+                      <div className="flex items-center"><span className="w-2 h-2 bg-indigo-400 rounded-full mr-2"></span><span>Desarrollo completo</span></div>
+                      <div className="flex items-center"><span className="w-2 h-2 bg-indigo-400 rounded-full mr-2"></span><span>Soporte 24/7</span></div>
+                      <div className="flex items-center"><span className="w-2 h-2 bg-indigo-400 rounded-full mr-2"></span><span>Integración total</span></div>
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
+              <div className="mt-12 text-center">
+                <Button variant="cosmos" size="lg" className="group" asChild>
+                  <Link href="#contact">
+                    Empieza tu membresía hoy{" "}
+                    <ExternalLink className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </Button>
+              </div>
             </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-              className="mt-12 text-center"
-            >
-              <Button variant="cosmos" size="lg" className="group" asChild>
-                <Link href="#contact">
-                Empieza tu membresía hoy{" "}
-                  <ExternalLink className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
-            </motion.div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* IBC Eureka Section */}
         <section id="ibc-eureka" className="py-20 relative">
@@ -402,13 +263,7 @@ export default function Home() {
                     >
                       <div className="w-5 h-5 rounded-full bg-orange-500 mr-3 flex items-center justify-center">
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path
-                            d="M10 3L4.5 8.5L2 6"
-                            stroke="white"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
+                          <path d="M10 3L4.5 8.5L2 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </div>
                       {item}
@@ -432,49 +287,27 @@ export default function Home() {
                 <div className="aspect-square max-w-md mx-auto relative">
                   <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-orange-500/20 rounded-full blur-3xl"></div>
                   <div className="absolute inset-10 border-2 border-gray-700/50 rounded-full overflow-hidden">
-                    <img 
-                      src="/ods3.jpg" 
-                      alt="ODS 3" 
-                      className="w-full h-full object-cover"
-                    />
+                    <img src="/ods3.jpg" alt="ODS 3" className="w-full h-full object-cover" />
                   </div>
                   <div className="absolute inset-0 flex items-center justify-center">
                     <motion.div
-                      animate={{
-                        rotate: 360,
-                      }}
-                      transition={{
-                        duration: 120,
-                        repeat: Number.POSITIVE_INFINITY,
-                        ease: "linear",
-                      }}
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 120, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
                       className="w-full h-full absolute"
                     >
                       <div className="absolute top-5 left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full bg-orange-500/80 backdrop-blur-sm flex items-center justify-center">
                         <Layers className="w-6 h-6" />
                       </div>
                     </motion.div>
-
                     <motion.div
-                      animate={{
-                        rotate: -360,
-                      }}
-                      transition={{
-                        duration: 90,
-                        repeat: Number.POSITIVE_INFINITY,
-                        ease: "linear",
-                      }}
+                      animate={{ rotate: -360 }}
+                      transition={{ duration: 90, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
                       className="w-3/4 h-3/4 absolute border border-gray-700/30 rounded-full"
                     >
                       <div className="absolute top-0 right-10 w-10 h-10 rounded-full bg-purple-500/80 backdrop-blur-sm flex items-center justify-center overflow-hidden">
-                        <img 
-                          src="/dev.jpg" 
-                          alt="Dev JPH" 
-                          className="w-full h-full object-cover"
-                        />
+                        <img src="/dev.jpg" alt="Dev JPH" className="w-full h-full object-cover" />
                       </div>
                     </motion.div>
-                    {/* IBC circle removed */}
                   </div>
                 </div>
               </motion.div>
@@ -586,7 +419,6 @@ export default function Home() {
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-12 items-start">
-              {/* Explanation */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -640,7 +472,6 @@ export default function Home() {
                 </div>
               </motion.div>
 
-              {/* Chatbot */}
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
