@@ -366,7 +366,6 @@ export default function Home() {
             </motion.div>
           </div>
         </section>
-        */}
 
         {/* IBC Eureka Section */}
         <section id="ibc-eureka" className="py-20 relative">
